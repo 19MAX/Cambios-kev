@@ -45,9 +45,18 @@ $routes->group('admin', static function ($routes) {
 
     });
 
+    // Rutas originales de certificados (para archivos subidos)
     $routes->get('certificados', 'Admin\CertificadosController::index');
     $routes->get('certificados/nuevo', 'Admin\CertificadosController::nuevo');
-    $routes->post('certificados/guardar', 'Admin\CertificadosController::guardar');    
+    $routes->post('certificados/guardar', 'Admin\CertificadosController::guardar');
+    
+    // Nuevas rutas para gestión de certificados automáticos
+    $routes->get('certificados/gestionar', 'Admin\CertificadosController::gestionarCertificados');
+    $routes->post('certificados/enviar/(:num)', 'Admin\CertificadosController::enviarCertificado/$1');
+    $routes->post('certificados/enviar-masivo', 'Admin\CertificadosController::enviarCertificadosMasivo');
+    $routes->get('certificados/historial', 'Admin\CertificadosController::historial');
+    $routes->get('certificados/configuracion', 'Admin\CertificadosController::configuracion');
+    $routes->post('certificados/guardar-configuracion', 'Admin\CertificadosController::guardarConfiguracion');
     
     $routes->group('event', static function ($categories) {
         $categories->get('/', 'Admin\EventsController::index');

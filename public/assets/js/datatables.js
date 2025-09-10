@@ -645,4 +645,100 @@ $(document).ready(function () {
             },
         ]
     });
+
+    // Inicializar la tabla de certificados
+    let certificatesTable = initializeDataTable("#certificatesTable", {
+        responsive: true,
+        buttons: [
+            {
+                extend: "pageLength",
+                className: "bg-secondary text-white",
+            },
+            {
+                extend: 'collection',
+                text: '<i class="fa fa-download"></i> Exportar',
+                buttons: [
+                    {
+                        extend: 'copyHtml5',
+                        text: '<i class="fa fa-files-o text-info"></i> Copiar',
+                        titleAttr: 'Copiar'
+                    },
+                    {
+                        extend: 'excelHtml5',
+                        text: '<i class="fa fa-file-excel-o text-success"></i> Excel',
+                        titleAttr: 'Excel'
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: '<i class="fa fa-file-text-o text-primary"></i> CSV',
+                        titleAttr: 'CSV'
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        text: '<i class="fa fa-file-pdf-o text-red"></i> PDF',
+                        titleAttr: 'PDF'
+                    }
+                ]
+            },
+            {
+                text: '<i class="fa fa-lg fas fa-eye"></i>',
+                titleAttr: 'Columnas visibles',
+                className: 'js-mytooltip bg-info text-white',attr: {
+                    'data-mytooltip-custom-class': 'align-center',
+                    'data-mytooltip-direction': 'top',
+                    'data-mytooltip-theme': 'info',
+                    'data-mytooltip-content': 'Columnas visibles'
+                },
+                extend: 'colvis',
+            },
+        ],
+    });
+
+    // Inicializar la tabla de historial de certificados
+    let historialTable = initializeDataTable("#historialTable", {
+        responsive: true,
+        buttons: [
+            {
+                extend: "pageLength",
+                className: "bg-secondary text-white",
+            },
+            {
+                extend: 'collection',
+                text: '<i class="fa fa-download"></i> Exportar',
+                buttons: [
+                    {
+                        extend: 'copyHtml5',
+                        text: '<i class="fa fa-files-o text-info"></i> Copiar',
+                        titleAttr: 'Copiar'
+                    },
+                    {
+                        extend: 'excelHtml5',
+                        text: '<i class="fa fa-file-excel-o text-success"></i> Excel',
+                        titleAttr: 'Excel'
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: '<i class="fa fa-file-text-o text-primary"></i> CSV',
+                        titleAttr: 'CSV'
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        text: '<i class="fa fa-file-pdf-o text-red"></i> PDF',
+                        titleAttr: 'PDF'
+                    }
+                ]
+            },
+            {
+                text: '<i class="fa fa-lg fas fa-eye"></i>',
+                titleAttr: 'Columnas visibles',
+                className: 'js-mytooltip bg-info text-white',attr: {
+                    'data-mytooltip-custom-class': 'align-center',
+                    'data-mytooltip-direction': 'top',
+                    'data-mytooltip-theme': 'info',
+                    'data-mytooltip-content': 'Columnas visibles'
+                },
+                extend: 'colvis',
+            },
+        ],
+    });
 });

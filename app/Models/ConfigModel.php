@@ -24,4 +24,57 @@ class ConfigModel extends Model
     {
         return $this->where('key', 'additional_charge')->first()['value'] ?? 0;
     }
+
+    /**
+     * Obtener valor de configuración por clave
+     */
+    public function getConfigValue($key, $default = null)
+    {
+        $config = $this->where('key', $key)->first();
+        return $config ? $config['value'] : $default;
+    }
+
+    /**
+     * Obtener configuración de empresa para certificados
+     */
+    public function getCompanyConfig()
+    {
+        $configs = $this->whereIn('key', [
+            'company_name', 'company_logo', 'primary_color', 'secondary_color'
+        ])->findAll();
+        
+        $result = [
+            'company_name' => 'Tu Empresa',
+            'company_logo' => '',
+            'primary_color' => '#2563eb',
+            'secondary_color' => '#1e40af'
+        ];
+        
+        foreach ($configs as $config) {
+            $result[$config['key']] = $config['value'];
+        }
+        
+        return $result;
+    }
+
+    /**
+     * Actualizar o crear configuración
+     */
+    public function setConfigValue($key, $value, $description = null)
+    {
+        $existing = $this->where('key', $key)->first();
+        
+        if ($existing) {
+            return $this->update($existing['id'], [
+                'value' => $value,
+                'description' => $description ?? $existing['description']
+            ]);
+        } else {
+            return $this->insert([
+                'key' => $key,
+                'value' => $value,
+                'description' => $description
+            ]);
+        }
+    }
 }
